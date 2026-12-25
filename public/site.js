@@ -133,6 +133,11 @@ new IntersectionObserver(function(l){var e=l[l.length-1];
  seen=e.intersectionRect.height>=Math.min(e.boundingClientRect.height,innerHeight)*.5;sync()},{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]}).observe(stage);
 if(document.readyState==='complete')start();else addEventListener('load',start);
 
-fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+/* 휴대폰은 스크롤할 때 주소창이 접히고 펴지면서 높이가 계속 바뀌어요. 그때 다시 재면 스크롤이 끊겨서, 폭이 바뀔 때만(화면 돌리기) 다시 맞춰요 */
+var W=innerWidth,touch=matchMedia('(pointer:coarse)'),frame=0;
+addEventListener('resize',function(){
+ if(touch.matches&&innerWidth===W)return;
+ W=innerWidth;cancelAnimationFrame(frame);frame=requestAnimationFrame(fit)});
+fit();if(document.fonts)document.fonts.ready.then(fit);
 requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('ready')})});
 })();

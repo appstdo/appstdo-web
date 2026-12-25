@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # Netlify 화면에 옛 Gatsby 플러그인이 켜져 있어서 건너뛰게 해요. 화면에서 플러그인을 지우면 이 줄도 지워도 돼요
+  NETLIFY_SKIP_GATSBY_BUILD_PLUGIN = "true"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+
+# 파일 이름에 내용 해시가 붙어서 오래 저장해도 돼요
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

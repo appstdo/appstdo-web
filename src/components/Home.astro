@@ -1,0 +1,43 @@
+---
+/* 새 게임이나 앱을 더할 때는 src/data/apps.json에 항목 하나를 더하고, 화면 그림을 780x1696 webp로 public/phone/ko/<id>.webp와 public/phone/en/<id>.webp에 넣어요.
+   url이 없으면 링크 없이 소개만 나와요. 글자색, 휴대폰 테두리색, 이름 크기, 넘어가는 순서는 저절로 정해져요 */
+import Base from "../layouts/Base.astro";
+import apps from "../data/apps.json";
+const { lang } = Astro.props as { lang: "ko" | "en" }, ko = lang === "ko";
+type Item = { name: string; url?: string; text: string; status?: string; link?: string };
+const list = apps.map((a) => ({ id: a.id, group: a.group, color: a.color, ...(a[lang] as Item) }));
+const names = list.map((a) => a.name);
+const groups = [{ id: "games", label: ko ? "게임" : "Games" }, { id: "apps", label: ko ? "앱" : "Apps" }];
+const mail = `mailto:contact@appstdo.com?subject=${encodeURIComponent(ko ? "[앱공방] 문의" : "appstdo enquiry")}`;
+---
+<Base lang={lang} home ko="/" en="/en/" color={list[0].color}
+ title={ko ? "앱공방 - 하루에 한 번쯤 손이 가는 앱과 게임" : "appstdo - Apps and games worth opening once a day"}
+ description={ko ? `${names.join(", ")}을 만드는 1인 앱·게임 작업실이에요.` : `The one-person studio behind ${names.slice(0, -1).join(", ")} and ${names.at(-1)}.`}>
+<script is:inline slot="head" defer blocking="render" src="/site.js"></script>
+<main>
+<div class="stage">
+ <h1>{ko ? "하루에 한 번쯤 손이 가는 앱과 게임을 만들어요" : "Apps and games worth opening once a day"}</h1>
+ <div class="names" id="names">
+  {groups.map((g) => <div class="group" id={g.id}><p class="label">{g.label}</p><div class="flow">{list.filter((a) => a.group === g.id).map((a) => <><a class="tab" id={a.id} href={a.url} data-c={a.color} data-d={a.text} data-s={a.status} data-go={a.link}>{a.name}</a>{" "}</>)}</div></div>)}
+ </div>
+ <div class="caps" id="caps"></div>
+ <div class="right">
+  <div class="phone">
+   <i class="btn l" style="top:19%;height:3.6%"></i><i class="btn l" style="top:26%;height:7%"></i><i class="btn l" style="top:34.5%;height:7%"></i><i class="btn r" style="top:28.5%;height:11%"></i>
+   <div class="body"></div>
+   <div class="screen" id="screen"><i class="island"></i></div>
+  </div>
+ </div>
+</div>
+<div class="about">
+ <p class="say">{ko ? "앱공방은 이동석이 혼자 기획하고, 만들고, 고치는 작업실이에요." : "appstdo is a one-person studio. Dong Seok Lee plans, builds and looks after everything here."}</p>
+ <div class="two">
+  {ko ? <><section id="maker"><h2>만든 사람</h2><p>기획부터 디자인, 개발, 운영까지 이동석이 해요. App&nbsp;Store에서는 <span class="nb">Dong Seok Lee</span>, Google&nbsp;Play에서는 appstdo라는 이름으로 <span class="nb">만날 수 있어요.</span></p></section>
+  <section id="contact"><h2>문의</h2><p>어떤 앱이나 게임 이야기인지 함께 적어 주시면 더 빨리 도와드릴 수 있어요. <span class="nb">작업 의뢰도</span> <span class="nb">이 메일로 받아요.</span></p></section></>
+  : <><section id="maker"><h2>Maker</h2><p>Dong Seok Lee does the planning, design, development and support. You'll find the apps and games under <span class="nb">Dong Seok Lee</span> on the App&nbsp;Store and appstdo on Google&nbsp;Play.</p></section>
+  <section id="contact"><h2>Contact</h2><p>Tell me which app or game you're writing about and I can help faster. Project enquiries are welcome here too.</p></section></>}
+ </div>
+ <a class="mail" href={mail}>contact@appstdo.com</a>
+</div>
+</main>
+</Base>

@@ -1,0 +1,8 @@
+---
+import Base from "./Base.astro";
+const { title, description, updated } = Astro.props.frontmatter;
+const [y, m, d] = updated.split("-").map(Number);
+---
+<Base lang="ko" title={`${title} - 앱공방`} description={description} type="article" color="#f7f3e8">
+<main class="post"><h1>{title}</h1><p class="when"><time datetime={updated}>{y}년 {m}월 {d}일</time></p><slot /></main>
+</Base>

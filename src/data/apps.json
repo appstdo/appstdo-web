@@ -1,0 +1,23 @@
+[
+  { "id": "batflip", "group": "games", "color": "#efbf2b",
+    "ko": { "name": "빠던왕", "url": "https://batflip.appstdo.com/ko/", "text": "홈런인지 알기 전에 배트부터 던지는 야구 게임이에요.", "status": "출시 준비 중" },
+    "en": { "name": "Bat Flip King", "url": "https://batflip.appstdo.com/en/", "text": "A baseball game where you flip the bat before you know it’s a home run.", "status": "Coming soon." } },
+  { "id": "queenkan", "group": "games", "color": "#bfe2c1",
+    "ko": { "name": "퀸칸", "url": "https://queenkan.com/play/", "text": "찍기 없이 논리로만 푸는 퍼즐이에요.", "link": "웹에서 바로 풀기" },
+    "en": { "name": "Queenkan", "url": "https://queenkan.com/en/play/", "text": "A puzzle you solve by logic alone, no guessing.", "link": "Play in your browser" } },
+  { "id": "pull", "group": "games", "color": "#2f56b8",
+    "ko": { "name": "다 땡겨", "text": "리어카부터 달까지 온 동네가 끌어오는 줄다리기 게임이에요.", "status": "만드는 중" },
+    "en": { "name": "Pull It Home", "text": "A tug-of-war game where the whole town hauls home everything from a handcart to the moon.", "status": "In the works." } },
+  { "id": "fitf", "group": "apps", "color": "#f07a4a",
+    "ko": { "name": "핏프", "url": "https://fitfapp.com", "text": "오늘 얼마나 더 먹을 수 있는지 바로 보여 줘요." },
+    "en": { "name": "fitf", "url": "https://fitfapp.com/en", "text": "See how much you can still eat today." } },
+  { "id": "boki", "group": "apps", "color": "#cfe6f5",
+    "ko": { "name": "복이", "url": "https://boki.appstdo.com/ko/", "text": "앱을 잠그고 집중하면 고슴도치가 탐험을 떠나요. iPhone 전용." },
+    "en": { "name": "Boki", "url": "https://boki.appstdo.com/en/", "text": "Lock your apps, focus, and a hedgehog sets off exploring. iPhone only." } },
+  { "id": "hansul", "group": "apps", "color": "#ecdfc3",
+    "ko": { "name": "한술", "url": "https://hansul.app", "text": "영어로 일기를 쓰면 AI가 다듬어 줘요." },
+    "en": { "name": "Hansul", "url": "https://hansul.app", "text": "Keep a diary in English and AI polishes it. Site in Korean." } },
+  { "id": "zeropamine", "group": "apps", "color": "#1f212e",
+    "ko": { "name": "제로파민", "url": "https://www.zeropamine.app", "text": "움직이는 테마를 보며 집중 시간을 재요." },
+    "en": { "name": "zeropamine", "url": "https://www.zeropamine.app", "text": "Time your focus with a moving theme." } }
+]

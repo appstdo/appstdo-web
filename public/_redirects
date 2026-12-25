@@ -1,0 +1,11 @@
+# 옛 블로그 주소. 위에서부터 처음 맞는 줄 하나만 적용돼요
+/works/fitf         https://fitfapp.com/         301
+/works/hansul       https://hansul.app/          301
+/works/zeropamine   https://www.zeropamine.app/  301
+/works/trinityspa   /                            301
+/works/*            /#apps                       301
+/works              /#apps                       301
+/tags/*             /                            301
+/about              /#maker                      301
+/contact            /#contact                    301
+/sitemap.xml        /sitemap-index.xml           301

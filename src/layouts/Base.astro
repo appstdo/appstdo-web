@@ -1,0 +1,47 @@
+---
+import "@fontsource-variable/asta-sans/wght.css";
+import "../styles/site.css";
+import { getImage } from "astro:assets";
+import icon from "../assets/favicon.png";
+interface Props { lang: "ko" | "en"; title: string; description: string; ko?: string; en?: string; color?: string; type?: string; noindex?: boolean; home?: boolean }
+const { lang, title, description, ko, en, color = "#efbf2b", type = "website", noindex, home } = Astro.props;
+const site = lang === "ko" ? "앱공방" : "appstdo", root = lang === "ko" ? "/" : "/en/", other = lang === "ko" ? (en ?? "/en/") : (ko ?? "/");
+const full = (p: string) => new URL(p, Astro.site).href, here = full(Astro.url.pathname);
+const small = await getImage({ src: icon, width: 64, format: "png" }), big = await getImage({ src: icon, width: 180, format: "png" });
+const at = (h: string) => (home ? h : root + h);
+---
+<!doctype html>
+<html lang={lang} style={`--page:${color};--c:${color}`}>
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content={description}>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content={color}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={here}>}
+{ko && en && <><link rel="alternate" hreflang="ko" href={full(ko)}><link rel="alternate" hreflang="en" href={full(en)}><link rel="alternate" hreflang="x-default" href={full(ko)}></>}
+<link rel="icon" type="image/png" href={small.src}>
+<link rel="apple-touch-icon" href={big.src}>
+<meta property="og:type" content={type}>
+<meta property="og:site_name" content={site}>
+<meta property="og:locale" content={lang === "ko" ? "ko_KR" : "en_US"}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{!noindex && <meta property="og:url" content={here}>}
+<meta property="og:image" content={full(lang === "ko" ? "/og.png" : "/og-en.png")}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={lang === "ko" ? "노란 바탕에 앱공방의 게임과 앱 이름, 빠던왕 게임 화면이 담긴 휴대폰" : "The names of the appstdo games and apps on yellow, next to a phone showing Bat Flip King"}>
+<meta name="twitter:card" content="summary_large_image">
+<slot name="head" />
+<script is:inline defer src="/stats.js"></script>
+</head>
+<body>
+<div class="w">
+<header><a class="home" href={home ? "#top" : root} id="top">{site}</a><nav aria-label={lang === "ko" ? "메뉴" : "Menu"}><a href={at("#maker")}>{lang === "ko" ? "만든 사람" : "Maker"}</a><a href={at("#contact")}>{lang === "ko" ? "문의" : "Contact"}</a><a class="lang" href={other} lang={lang === "ko" ? "en" : "ko"} hreflang={lang === "ko" ? "en" : "ko"}>{lang === "ko" ? "English" : "한국어"}</a></nav></header>
+<slot />
+<footer><span>{home ? site : <a href={root}>{lang === "ko" ? "앱공방 첫 화면으로" : "Back to the appstdo home page"}</a>}</span><div><a href={`https://apps.apple.com/${lang === "ko" ? "kr" : "us"}/developer/id1446240630`}>App Store</a><a href="https://play.google.com/store/apps/developer?id=appstdo">Google Play</a><a href={lang === "ko" ? "/privacy/" : "/en/privacy/"}>{lang === "ko" ? "방문 통계 안내" : "Visitor statistics"}</a></div></footer>
+</div>
+</body>
+</html>
